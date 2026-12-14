@@ -1,87 +1,64 @@
-# BAC Estimator
+# MyBAC
 
-A modern, responsive web application designed to estimate Blood Alcohol Content (BAC) based on individual factors and alcohol consumption. Built with React and Vite.
+Run these commands in the BAC-Estimator folder with Node.js 22 and npm.
 
-🔗 **Live Demo:** [https://bac.haguma.com/](https://bac.haguma.com/)
+```powershell
+npm ci
+npm run dev
+```
 
-## 📋 Overview
+Open the localhost link Vite prints. Check the profile and elapsed time, then tap one bottle per serving. Tap a log entry to change its size, alcohol by volume (ABV), name or quantity. The plus and minus buttons by the clock change the time by 30 minutes. Tap the time itself for exact minutes.
 
-The BAC Estimator provides users with a quick way to estimate their Blood Alcohol Content. By inputting personal details like weight and gender, along with the number and type of drinks consumed, the application calculates an estimated BAC percentage and provides a rough estimate of the time required to sober up.
+## Phone preview
 
-**Note:** This tool uses standard formulas (like the Widmark Formula) for estimation. It is **not** a substitute for a professional breathalyzer or medical advice.
+Connect the phone to the computer’s Wi-Fi. In PowerShell on the computer, run these commands from the same folder.
 
-## ✨ Features
+```powershell
+npm run build
+npm.cmd run preview -- --host 0.0.0.0
+```
 
-*   **Personalized Estimation:** Calculates BAC based on weight, gender, and time elapsed since the first drink.
-*   **Flexible Drink Input:**
-    *   **Presets:** Quickly add common drinks like Beer, Wine, Spirits, and Cocktails.
-    *   **Manual Entry:** Add custom drinks by specifying volume (ml) and Alcohol By Volume (ABV %).
-*   **Real-time Results:** Instantly updates estimates as you modify inputs.
-*   **Sobering Time:** Estimates the time required for BAC to return to 0.00%.
-*   **Data Persistence:** Remembers your weight and gender settings using local storage for convenience on return visits.
-*   **Responsive Design:** Works seamlessly on desktop and mobile devices.
-*   **Safety Warnings:** Includes visual cues and warnings based on the estimated BAC level.
+Open the Wi-Fi network URL that Vite prints. Use a trusted network and stop the preview with Ctrl+C when finished. For a single network interface, replace `0.0.0.0` with the computer's Wi-Fi IPv4 address.
 
-## 🛠️ Tech Stack
+## Installation and offline use
 
-*   **Frontend Framework:** [React](https://react.dev/)
-*   **Build Tool:** [Vite](https://vitejs.dev/)
-*   **Styling:** CSS3 (Custom properties for theming)
-*   **State Management:** React Hooks (`useState`, `useEffect`)
+The React/Vite app serves from the domain root. The web manifest, icons and photos are in `public/`. The production build in `dist/` includes a service worker with a versioned list of local files. No backend or environment settings are required.
 
-## 🚀 Getting Started
+For offline testing on the computer, use `npm run build` and `npm run preview`, open localhost online once, wait for the worker to activate, then reload offline. On a phone, use a production build served over HTTPS for installation and offline use. A plain HTTP Wi-Fi preview is for checking the interface. Close all running windows of the app to let a new worker activate.
 
-Follow these instructions to get a copy of the project up and running on your local machine for development and testing purposes.
+## Estimates and privacy
 
-### Prerequisites
+MyBAC uses a simplified Widmark calculation with the existing distribution factors and a fixed elimination rate of 0.015 percentage points per hour. Elapsed time is set manually. The time to zero is a model projection. Alcohol absorption and metabolism vary, and the app cannot measure impairment. Never use it to decide whether to drive. See [NHTSA on alcohol and driving](https://www.nhtsa.gov/risky-driving/drunk-driving).
 
-*   Node.js (v14 or higher recommended)
-*   npm (Node Package Manager)
+Only sex and weight are saved in local storage. The drink log and elapsed time clear on reload. The app makes no requests to product catalogs while you use it.
 
-### Installation
+## Catalog and credits
 
-1.  **Clone the repository:**
-    ```bash
-    git clone https://github.com/FabHaguma/BAC-Estimator.git
-    cd BAC-Estimator
-    ```
+Each tap adds one pictured serving. Spirits use 50 ml shots, still wines use 150 ml glasses, and Champagne and Prosecco use 125 ml pours. These are editable defaults. Examples of strengths available locally include [spirits and wines at N. Honest](https://nhonestsupermarket.com/categories/beer-wine-and-liquor), [Prosecco](https://www.nhonestsupermarket.com/categories/beer-wine-and-liquor?page=5) and [rosé Champagne at Isokko](https://app.isokko.com/shop-item/16607/moet-chandon-imperial-rose-75cl-champagne-will-12alc).
 
-2.  **Install dependencies:**
-    ```bash
-    npm install
-    ```
+The original eight presets are retained. Virunga Mist uses [SKOL Brewery’s published ABV](https://skolbrewery.rw/brands/virunga-beer). Preset sizes describe a serving. Some reference photos show other package sizes. Check the container and adjust the log to match what you consumed.
 
-3.  **Run the development server:**
-    ```bash
-    npm run dev
-    ```
-    Open your browser and navigate to the URL shown in the terminal (usually `http://localhost:5173`).
+Beer strengths follow the breweries’ listings for [Skol Malt (5.3%)](https://skolbrewery.rw/brands/products/skol-malt) and [Amstel Malt (5%) and Turbo King (6.5%)](https://www.bralirwa.co.rw/our-brands/beers).
 
-### Building for Production
+The Other category includes Smirnoff Guarana (330 ml can, 5.5%), Tusker Lager (500 ml can, 4.2%) and Corona Extra (330 ml bottle, 4.5%). Product photos and local pack sizes are from N. Honest Supermarket [page 2](https://www.nhonestsupermarket.com/categories/beer-wine-and-liquor?page=2) and [page 3](https://www.nhonestsupermarket.com/categories/beer-wine-and-liquor?page=3).
 
-To create a production-ready build:
+Product reference images are optimized local copies from the following sources. The brands and photos belong to their respective owners. Reuse rights have not been verified.
 
-```bash
+- N. Honest Supermarket for [Amstel Malt and Skol Malt](https://www.nhonestsupermarket.com/categories/beer-wine-and-liquor?page=2) and [Turbo King](https://www.nhonestsupermarket.com/categories/beer-wine-and-liquor?page=5)
+- [Instasoko Kigali](https://instasoko.africa/rw/en/kigali/c/beer) for Primus, Mützig and Heineken
+- SKOL Brewery for [Skol Lager](https://skolbrewery.rw/brands/products/skol-lager) and [Virunga Mist](https://skolbrewery.rw/brands/virunga-beer)
+- [Findit Rwanda](https://www.findit.rw/products/akarusho-banana-wine-500ml) for Akarusho
+- [Uganda Breweries](https://www.ugandabreweries.com/our-brands/spirits/uganda-waragi) for Waragi
+- N. Honest Supermarket for [Amarula](https://www.nhonestsupermarket.com/products/amarula-cream-with-marula-spirit-liqueur-17-alc-vol-375ml) and [Exo](https://www.nhonestsupermarket.com/products/exo-vodka-energy-mix-18-vol-250-ml-e)
+
+The Kigali skyline and the serving glass illustrations were generated with AI. Manrope is bundled locally through Fontsource under the SIL Open Font License.
+
+## Checks
+
+```powershell
+node --test src/utils/bacUtils.test.js
+npm run lint
 npm run build
 ```
 
-To preview the production build locally:
-
-```bash
-npm run preview
-```
-
-## ⚠️ Disclaimer
-
-**PLEASE READ CAREFULLY:**
-
-This application is for **informational and educational purposes only**. The results provided are rough estimates based on general formulas and averages. They **cannot** account for individual metabolic rates, food consumption, medication, genetic factors, or other variables that significantly affect Blood Alcohol Content.
-
-*   **DO NOT** use this tool to determine if you are fit to drive or operate machinery.
-*   **DO NOT** rely on this tool for legal purposes.
-*   The only safe BAC for driving is **0.00%**.
-*   Never drink and drive.
-
-## 📄 License
-
-This project is licensed under the Apache License 2.0 - see the [LICENSE](LICENSE) file for details.
+Project code is licensed under the [Apache License 2.0](LICENSE).
